@@ -1,0 +1,37 @@
+{
+  "id": "national-postgraduate-exam-2027-recalled",
+  "title": "2027年考研数学试题与解析（回忆版）",
+  "year": "2027（材料标示，未经官方核实）",
+  "exam": "数学一、数学二、数学三",
+  "source_type": "user_supplied_recalled_material",
+  "source_note": "依据用户提供的试题图片及配套还原材料整理，题面存在材料间差异，官方原卷和官方答案尚未核实。",
+  "main_tex": "main.tex",
+  "main_pdf": null,
+  "problem_counts": {
+    "数学一": 22,
+    "数学二": 22,
+    "数学三": 22
+  },
+  "solution_counts": {
+    "数学一": 22,
+    "数学二": 22,
+    "数学三": 22
+  },
+  "gpt_assisted": true,
+  "compiled": true,
+  "compile_engine": "Tectonic (XeTeX compatible engine)",
+  "verified": false,
+  "math_final_review": false,
+  "official_source_verified": false,
+  "xelatex_cli_verified": false,
+  "pdf_committed": false,
+  "chapters": [],
+  "status": "recalled_text_and_solutions_compiled_with_tectonic; official_source_and_final_math_review_not_verified",
+  "checks": {
+    "tex_native_gate": "passed for this project",
+    "pdf_chinese": "passed for Tectonic output; 31 pages",
+    "chapter_order_full_repository": "not completed; checker needs historical source commit from a separate repository",
+    "pdf_page_layout": "31-page contact sheets inspected in prior formatting step",
+    "math_final_review": "not completed"
+  }
+}

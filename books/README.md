@@ -46,6 +46,10 @@
 
 
 
+## 统考回忆版
+
+[2027年考研数学试题与解析（回忆版）](national-postgraduate-exam-2027-recalled/) — 数学一、二、三各22题，题目与解析由 GPT 辅助整理；材料年份及题面尚未经官方原卷核实。
+
 ## 数学专业自主命题真题
 
 [数学专业历年考研真题汇编](professional-math-postgraduate-exams/) — 六份原始 Markdown、36 所高校分类索引与来源质检台账；不属于统考数学一、二、三。

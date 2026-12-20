@@ -22,6 +22,8 @@
 
 ## 分类入口
 
+- [2027年统考数学试题与解析（回忆版）](books/national-postgraduate-exam-2027-recalled/)：数学一、二、三，题面与年份未经官方核实。
+
 - [统考习题、公式手册及参考 PDF](books/README.md)：逐书目录为唯一人工书目入口，不在首页重复整张书表。
 - 原书证明题：[高等数学](books/calculus-proof-examples-500/) · [线性代数与概率统计](books/linear-algebra-probability-proof-examples-500/)。
 - 扩展证明题：[高等数学合订](books/gaoshu-zhengming-1000/) · [线性代数与概率统计合订](books/xiandai-gaitong-zhengming-1000/)。
