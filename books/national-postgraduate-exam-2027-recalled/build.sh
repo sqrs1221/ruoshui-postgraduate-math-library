@@ -1,13 +1,26 @@
-#!/bin/sh
-set -eu
-project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-class_file="$project_dir/../../vendor/elegantbook/4.7/elegantbook.cls"
-output_file=${1:-"$project_dir/main.pdf"}
-case "$output_file" in /*) ;; *) output_file="$(pwd)/$output_file" ;; esac
-[ -f "$class_file" ] || { printf '%s\n' "ElegantBook 4.7 class not found: $class_file" >&2; exit 1; }
-work_dir=$(mktemp -d "${TMPDIR:-/tmp}/kaoyan-elegant.XXXXXXXX")
-trap 'rm -rf -- "$work_dir"' EXIT HUP INT TERM
-cp "$project_dir/main.tex" "$project_dir/exam-zh-choices.sty" "$project_dir/exam-zh-counter.sty" "$project_dir/exam-zh-circlednumber.sty" "$class_file" "$work_dir/"
-(cd "$work_dir" && tectonic -X compile main.tex)
-cp "$work_dir/main.pdf" "$output_file"
-printf 'PDF: %s\n' "$output_file"
+#!/usr/bin/env bash
+set -euo pipefail
+
+root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source_file="${root_dir}/main.tex"
+output_file="${root_dir}/2027考研数学三科完整题目与解析.pdf"
+
+command -v tectonic >/dev/null 2>&1 || {
+  echo "需要 Tectonic：请先安装 tectonic。" >&2
+  exit 1
+}
+
+work_dir="$(mktemp -d "${TMPDIR:-/tmp}/kaoyan-elegantexercise.XXXXXX")"
+trap 'rm -rf "${work_dir}"' EXIT
+
+cp "${root_dir}/main.tex" \
+   "${root_dir}/elegantexercise.cls" \
+   "${root_dir}/exam-zh-choices.sty" \
+   "${root_dir}/exam-zh-counter.sty" \
+   "${root_dir}/exam-zh-circlednumber.sty" \
+   "${root_dir}"/texgyreheros-*.otf \
+   "${work_dir}/"
+
+(cd "${work_dir}" && tectonic -X compile --keep-logs -o . main.tex)
+cp "${work_dir}/main.pdf" "${output_file}"
+echo "已生成：${output_file}"

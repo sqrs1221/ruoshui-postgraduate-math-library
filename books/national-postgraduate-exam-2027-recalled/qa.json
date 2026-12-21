@@ -1,46 +1,36 @@
 {
-  "id": "national-postgraduate-exam-2027-recalled",
-  "title": "2027年考研数学试题与解析（回忆版）",
-  "year": "2027（材料标示，未经官方核实）",
-  "exam": "数学一、数学二、数学三",
-  "source_type": "user_supplied_recalled_material",
-  "source_note": "依据用户提供的试题图片及配套还原材料整理，题面存在材料间差异，官方原卷和官方答案尚未核实。",
-  "main_tex": "main.tex",
-  "main_pdf": null,
-  "problem_counts": {
-    "数学一": 22,
-    "数学二": 22,
-    "数学三": 22
-  },
-  "solution_counts": {
-    "数学一": 22,
-    "数学二": 22,
-    "数学三": 22
-  },
-  "gpt_assisted": true,
-  "compiled": true,
-  "compile_engine": "Tectonic (XeTeX compatible engine), BibTeX backend",
-  "verified": false,
-  "math_final_review": false,
-  "official_source_verified": false,
-  "xelatex_cli_verified": false,
-  "pdf_committed": false,
-  "chapters": [],
-  "status": "ElegantBook 4.7 source compiled with Tectonic; official source and final mathematical review not verified",
-  "checks": {
-    "tex_native_gate": "passed for this project",
-    "pdf_chinese": "passed for Tectonic output; all 30 pages contain extractable Chinese",
-    "chapter_order_full_repository": "not completed; checker needs historical source commit from a separate repository",
-    "pdf_page_layout": "30-page contact sheets plus cover and first body page visually inspected",
-    "math_final_review": "not completed",
-    "repository_build": "build.sh compiled successfully in isolated repository-layout staging; 30-page text matches delivered PDF",
-    "compile_warnings": "third-party anyfontsize encoding warnings and biblatex BibTeX fallback warning"
-  },
+  "project": "2027 考研数学三科试题与解析（回忆版）",
+  "status": "compiled_and_visually_checked",
+  "edition": "回忆版",
+  "assistance": "由 GPT 辅助完成",
   "template": {
-    "name": "ElegantBook",
-    "version": "4.7",
-    "class_path": "vendor/elegantbook/4.7/elegantbook.cls",
-    "class_sha256": "d2cdb802b3de46b1d659d1a8eb36979aecd761402d3e95296936f433f97549eb"
+    "name": "ElegantExercise",
+    "source": "用户提供的 ElegantExercise 模板",
+    "native_environments": ["problem", "answer", "solution"],
+    "compatibility_patches": [
+      "选项列数计算增加非正宽度保护",
+      "连续章节排版，避免无意义空白衬页",
+      "为 Tectonic 随包提供 TeX Gyre Heros 字体文件"
+    ]
   },
-  "cover_revision": "2026-12-21: redesigned cover, tiled watermark retained"
+  "content": {
+    "papers": ["数学一", "数学二", "数学三"],
+    "questions_per_paper": 22,
+    "total_questions": 66,
+    "solutions": 66
+  },
+  "build": {
+    "engine": "Tectonic",
+    "command": "./build.sh",
+    "pdf_pages": 38,
+    "last_local_reproduction": "passed"
+  },
+  "checks": {
+    "question_answer_solution_boxes": "passed",
+    "cover_and_watermark_visual_check": "passed",
+    "upright_differential_d": "passed",
+    "pdf_text_extraction": "passed",
+    "official_original_verification": "not_performed",
+    "mathematical_content_review": "based_on_recalled_material; not_official_answer_key"
+  }
 }

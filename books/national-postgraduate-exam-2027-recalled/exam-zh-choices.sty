@@ -374,8 +374,9 @@
           { \l__examzh_choices_total_width_dim + \l__examzh_choices_column_sep_dim }
           { \l__examzh_choices_item_width_dim + \l__examzh_choices_column_sep_dim }
       }
-    % 如果上面的计算算出来是 0 的话，就设置为 1
-    \int_compare:nNnTF { \l__examzh_choices_columns_int } = {0}
+    % 题目盒内的可用宽度可能因长公式或局部环境暂时变成非正值。
+    % 列数必须至少为 1，否则下面的“折半”循环会在 0 或负数处不终止。
+    \int_compare:nNnT { \l__examzh_choices_columns_int } < {1}
       { \int_set:Nn \l__examzh_choices_columns_int {1} }
     % 从允许的最大列数开始，每次除以 2，直到行宽允许排下
     % 比如设置了最大列数是 4 ， 但是算出来可以排 5 

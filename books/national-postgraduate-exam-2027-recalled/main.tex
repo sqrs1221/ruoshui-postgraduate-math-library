@@ -1,96 +1,43 @@
-\documentclass[lang=cn,bibtex,12pt,a4paper,openany]{elegantbook}
-\usepackage{amsmath,amssymb,geometry,fancyhdr,needspace,hyperref}
+%!TEX program = xelatex
+\documentclass[indigo,a4]{elegantexercise}
 \usepackage{exam-zh-choices}
-\usepackage{tikz}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\definecolor{examink}{HTML}{304451}
-\definecolor{watermarkink}{gray}{0.90}
-% 选择题模块：exam-zh, https://github.com/xkwxdyy/exam-zh, LPPL 1.3c
-\geometry{left=2.45cm,right=2.45cm,top=2.35cm,bottom=2.35cm,headheight=15pt,headsep=14pt,footskip=19pt}
-\linespread{1.43}
-\raggedbottom
-\setlength{\parindent}{2em}
-\setlength{\parskip}{3pt}
-\setlength{\emergencystretch}{2em}
-\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
-\hypersetup{hidelinks}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\color{examink}考研数学（回忆版） · 试题与解析}
-\fancyhead[R]{\footnotesize\color{examink}\leftmark}
-\fancyfoot[C]{\footnotesize\color{examink}—\quad\thepage\quad—}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
-\newcommand{\paper}[1]{\clearpage\markboth{#1}{}\begin{center}{\Large\bfseries 全国硕士研究生招生考试数学试题（回忆版）}\\[0.65em]{\large\bfseries（#1）}\end{center}\vspace{0.3em}\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.4em}}
-\newcommand{\category}[1]{\par\Needspace{9\baselineskip}\vspace{1.25em}\noindent\textbf{#1}\par\vspace{0.55em}}
+\title{2027 考研数学}
+\subtitle{试题与解析 · 回忆版}
+\author{由 GPT 辅助完成}
+\institute{数学一 / 数学二 / 数学三}
+\version{回忆版 · 完整题目与逐题解析}
+\date{2026 年 12 月}
+\coverlabel{NATIONAL POSTGRADUATE MATHEMATICS · RECALLED EDITION}
+\watermark{公众号：三千弱水杂谈}
+\hypersetup{pdftitle={2027 考研数学试题与解析（回忆版）},pdfauthor={由 GPT 辅助完成},pdfsubject={数学一、数学二、数学三回忆版题目与解析}}
+
+% 将原有题目数据接入 ElegantExercise 的原生题目、答案和解析环境。
+\newif\ifexamopen
+\examopenfalse
+% problem 环境内部有分组，解析是否开启必须使用全局布尔量记录。
+\newcommand{\closeexam}{\ifexamopen\end{solution}\global\examopenfalse\fi}
+\newcommand{\category}[1]{\subsection*{#1}}
 \newcommand{\examquestion}[1]{%
-  \par\Needspace{7\baselineskip}\vspace{0.85em}%
-  \begin{tcolorbox}[enhanced,breakable,frame hidden,interior hidden,
-    borderline={0.5pt}{0pt}{examink!60},arc=1.3mm,left=2.6mm,right=2.6mm,top=2mm,bottom=2mm,
-    before skip=0pt,after skip=0pt,parbox=false]
-  \noindent\textbf{#1.}\hspace{0.65em}%
+  \closeexam
+  \begin{problem}[title={第 #1 题},src={回忆版}]
+  \global\examopentrue}
+\newcommand{\q}[2]{%
+  \end{problem}
+  \begin{answer}[答案]#2\end{answer}
+  \begin{solution}[解析]
 }
-\newcommand{\option}[1]{\par\noindent\hspace*{2em}\hangindent=4em\hangafter=1\textup{#1.}\enspace}
-\newcommand{\q}[2]{\end{tcolorbox}\par\Needspace{3\baselineskip}\vspace{0.4em}\noindent{\color{examink}\textbf{答案}}\quad #2。\par\noindent{\color{examink}\textbf{解析}}\quad\ignorespaces}
-% 平铺水印置于正文背后；颜色和不透明度可单独调整。
-\AddToHook{shipout/background}{%
-  \begin{tikzpicture}[remember picture,overlay]
-    \foreach \xx in {-3,4,11,18,25} {
-      \foreach \yy in {-2,3,8,13,18,23,28,33} {
-        \node[anchor=center,rotate=28,text=watermarkink,
-              font=\sffamily\fontsize{10.5}{12}\selectfont]
-          at ([xshift=\xx cm,yshift=-\yy cm]current page.north west)
-          {公众号：三千弱水杂谈};
-      }
-    }
-  \end{tikzpicture}%
-}
+
 \begin{document}
-\thispagestyle{empty}
-\null
-\begin{tikzpicture}[remember picture,overlay]
-  \begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]
-    % 细线与留白构成封面层级，水印仍位于页面背景。
-    \draw[examink!48,line width=.45pt] (2.35,2.65) -- (18.65,2.65);
-    \draw[examink!35,line width=.4pt] (2.35,23.15) -- (18.65,23.15);
-    \fill[examink] (2.35,2.15) rectangle (2.48,2.29);
-    \node[anchor=west,text=examink,font=\sffamily\fontsize{11}{14}\selectfont]
-      at (2.7,2.22) {全国硕士研究生招生考试};
-    \node[anchor=east,text=examink!80,font=\sffamily\fontsize{10}{13}\selectfont]
-      at (18.65,2.22) {数学一\quad 数学二\quad 数学三};
-    \node[anchor=north west,text=examink!80,font=\sffamily\fontsize{27}{30}\selectfont]
-      at (2.35,4.0) {2027};
-    \node[anchor=north west,text=examink,font=\heiti\fontsize{36}{42}\selectfont]
-      at (2.25,6.35) {考研数学};
-    \node[anchor=north west,text=examink,font=\heiti\fontsize{30}{38}\selectfont]
-      at (2.28,8.55) {试题与解析};
-    \draw[examink,line width=1.0pt] (2.38,11.35) -- (4.15,11.35);
-    \node[anchor=west,text=examink,font=\heiti\fontsize{14}{18}\selectfont]
-      at (4.42,11.35) {回忆版};
-    \node[anchor=north west,text=examink!88,font=\sffamily\fontsize{12}{16}\selectfont]
-      at (2.35,13.15) {完整题目\quad{}·\quad{}逐题解析};
-    \node[anchor=north west,text=examink!75,font=\sffamily\fontsize{11}{15}\selectfont]
-      at (2.35,14.1) {由 GPT 辅助完成};
-    % 几何线条仅作视觉点缀，保持足够留白。
-    \draw[examink!24,line width=.45pt] (11.3,20.3) -- (18.4,20.3);
-    \draw[examink!24,line width=.45pt] (12.3,21.6) -- (12.3,16.5);
-    \draw[examink!38,line width=.7pt,domain=0:5.7,samples=80]
-      plot (\x+12.3,{20.3-0.105*(\x-2.15)*(\x-2.15)-0.10*\x});
-    \draw[examink!16,line width=.45pt] (15.45,19.03) circle (2.12);
-    \node[anchor=west,text=examink!65,font=\sffamily\fontsize{11}{15}\selectfont]
-      at (2.35,20.7) {三科合订};
-    \node[anchor=north west,text=examink,font=\heiti\fontsize{10}{14}\selectfont]
-      at (2.35,24.05) {阅读说明};
-    \node[anchor=north west,text=examink!88,text width=16.0cm,align=left,
-          font=\songti\fontsize{10}{17}\selectfont]
-      at (2.35,24.8) {本稿依据所提供的回忆材料整理，各科收录22题。材料所载年份与题面尚未经官方原卷核实；不同材料中的题面差异见相应题目。};
-    \node[anchor=south west,text=examink!65,font=\sffamily\fontsize{9}{12}\selectfont]
-      at (2.35,27.9) {公众号：三千弱水杂谈};
-  \end{scope}
-\end{tikzpicture}
-\paper{数学一}
+\makecover
+\pagenumbering{roman}
+\chapter*{阅读说明}
+本稿为2027年考研数学试题回忆版，依据所提供的试题图片及配套还原材料，由 GPT 辅助完成题目与解析的整理。数学一、数学二、数学三各收录22题；不同材料中的题面差异在相应题目下说明。卷面年份、题面和官方答案尚未经官方原卷核实，不能视作官方公布的试题。
+
+本稿的题干和选项置于 ElegantExercise 题目盒内，答案采用答案盒，推导过程采用解析盒。积分中的微分符号统一使用正体排版。
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\closeexam\chapter{数学一}
 \category{一、选择题：1～10题，每题5分，共50分。}
 \examquestion{1} 设$f(x)=\int_0^{|x|}e^{-t^2}\sin t\,\mathrm{d}t$，则（\quad）。
 \begin{choices}
@@ -397,7 +344,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  =\frac{q}{1-q}=\frac1{e^\theta-1}.
 \]
 令$E(X)=\bar x$，解得矩估计$\tilde\theta=\ln(1+1/\bar x)$，与最大似然估计相同。
-\paper{数学二}
+\closeexam\chapter{数学二}
 \category{一、选择题：1～10题，每题5分，共50分。}
 \examquestion{1} 设$f$在$[0,1]$上有定义，则$f$在$x=0$处右连续是$\lim_{n\to\infty}f(1/n)=f(0)$的什么条件？
 \begin{choices}
@@ -719,7 +666,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  q_3=\frac1{\sqrt2}(1,0,1)^T.
 \]
 其中$q_1$对应特征值4，其余对应0。令$Q=(q_1,q_2,q_3)$，则$Q^TQ=I$、$Q^TAQ=\operatorname{diag}(4,0,0)$。作$x=Qy$，标准形为$4y_1^2$。
-\paper{数学三}
+\closeexam\chapter{数学三}
 \category{一、选择题：1～10题，每题5分，共50分。}
 \examquestion{1} 设$a>0,a\ne1$，函数$f(x)=\begin{cases}\sin x/(a^x-1),&x>0,\\b,&x=0,\\(\cos x-1)/\ln(1+x^2),&x<0\end{cases}$在$x=0$处连续，求$a,b$。
 \begin{choices}
@@ -1071,4 +1018,9 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
 \textbf{题面说明：}数学一第16题的给定条件只能把所求概率限制在$[0,1/6]$，不能唯一确定；数学三第21题扫描式写的是$2x_2^2$，此时不存在满足“特征方程有重根”的实数$a$。若该项原意为$2x_3^2$，则$a=0$。数一第5题、数二第5题和第20题在不同材料中的写法存在差异，详见各题后的题面说明。
 
 
+
+\closeexam
+\backmatter
+\chapter*{说明}
+本资料为回忆版，题目整理与解析由 GPT 辅助完成；不同材料之间的题面差异以题下说明为准。正式使用前请以官方原卷和官方答案为准。
 \end{document}
