@@ -1,4 +1,4 @@
-\documentclass[UTF8,12pt,a4paper]{ctexart}
+\documentclass[lang=cn,bibtex,12pt,a4paper,openany]{elegantbook}
 \usepackage{amsmath,amssymb,geometry,fancyhdr,needspace,hyperref}
 \usepackage{exam-zh-choices}
 \usepackage{tikz}
@@ -25,7 +25,7 @@
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \newcommand{\paper}[1]{\clearpage\markboth{#1}{}\begin{center}{\Large\bfseries 全国硕士研究生招生考试数学试题（回忆版）}\\[0.65em]{\large\bfseries（#1）}\end{center}\vspace{0.3em}\noindent\rule{\textwidth}{0.4pt}\par\vspace{0.4em}}
 \newcommand{\category}[1]{\par\Needspace{9\baselineskip}\vspace{1.25em}\noindent\textbf{#1}\par\vspace{0.55em}}
-\newcommand{\problem}[1]{%
+\newcommand{\examquestion}[1]{%
   \par\Needspace{7\baselineskip}\vspace{0.85em}%
   \begin{tcolorbox}[enhanced,breakable,frame hidden,interior hidden,
     borderline={0.5pt}{0pt}{examink!60},arc=1.3mm,left=2.6mm,right=2.6mm,top=2mm,bottom=2mm,
@@ -49,21 +49,50 @@
 }
 \begin{document}
 \thispagestyle{empty}
-\vspace*{3.3cm}
-\begin{center}
-{\large\color{examink} 数学一\quad / \quad{}数学二\quad / \quad{}数学三}\\[1.5em]
-{\zihao{1}\bfseries 考研数学}\\[0.55em]
-{\zihao{2}\bfseries 试题与解析}\\[0.8em]{\large\bfseries 回忆版}\\[1.8em]
-{\color{examink}\rule{4.5cm}{0.6pt}}\\[1.5em]
-{\large 完整题目\quad·\quad{}逐题解析}\\[1.1em]{\normalsize 由 GPT 辅助完成}
-\end{center}
-\vfill
-\noindent\textbf{阅读说明}\par\smallskip
-本稿为2027年考研数学试题回忆版，依据所提供的试题图片及配套还原材料，由 GPT 辅助完成题目与解析的整理。各科收录22题；不同材料中的题面差异在相应题下说明。卷面年份和来源尚未经官方核实。
-\par\vspace{1cm}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]
+    % 细线与留白构成封面层级，水印仍位于页面背景。
+    \draw[examink!48,line width=.45pt] (2.35,2.65) -- (18.65,2.65);
+    \draw[examink!35,line width=.4pt] (2.35,23.15) -- (18.65,23.15);
+    \fill[examink] (2.35,2.15) rectangle (2.48,2.29);
+    \node[anchor=west,text=examink,font=\sffamily\fontsize{11}{14}\selectfont]
+      at (2.7,2.22) {全国硕士研究生招生考试};
+    \node[anchor=east,text=examink!80,font=\sffamily\fontsize{10}{13}\selectfont]
+      at (18.65,2.22) {数学一\quad 数学二\quad 数学三};
+    \node[anchor=north west,text=examink!80,font=\sffamily\fontsize{27}{30}\selectfont]
+      at (2.35,4.0) {2027};
+    \node[anchor=north west,text=examink,font=\heiti\fontsize{36}{42}\selectfont]
+      at (2.25,6.35) {考研数学};
+    \node[anchor=north west,text=examink,font=\heiti\fontsize{30}{38}\selectfont]
+      at (2.28,8.55) {试题与解析};
+    \draw[examink,line width=1.0pt] (2.38,11.35) -- (4.15,11.35);
+    \node[anchor=west,text=examink,font=\heiti\fontsize{14}{18}\selectfont]
+      at (4.42,11.35) {回忆版};
+    \node[anchor=north west,text=examink!88,font=\sffamily\fontsize{12}{16}\selectfont]
+      at (2.35,13.15) {完整题目\quad{}·\quad{}逐题解析};
+    \node[anchor=north west,text=examink!75,font=\sffamily\fontsize{11}{15}\selectfont]
+      at (2.35,14.1) {由 GPT 辅助完成};
+    % 几何线条仅作视觉点缀，保持足够留白。
+    \draw[examink!24,line width=.45pt] (11.3,20.3) -- (18.4,20.3);
+    \draw[examink!24,line width=.45pt] (12.3,21.6) -- (12.3,16.5);
+    \draw[examink!38,line width=.7pt,domain=0:5.7,samples=80]
+      plot (\x+12.3,{20.3-0.105*(\x-2.15)*(\x-2.15)-0.10*\x});
+    \draw[examink!16,line width=.45pt] (15.45,19.03) circle (2.12);
+    \node[anchor=west,text=examink!65,font=\sffamily\fontsize{11}{15}\selectfont]
+      at (2.35,20.7) {三科合订};
+    \node[anchor=north west,text=examink,font=\heiti\fontsize{10}{14}\selectfont]
+      at (2.35,24.05) {阅读说明};
+    \node[anchor=north west,text=examink!88,text width=16.0cm,align=left,
+          font=\songti\fontsize{10}{17}\selectfont]
+      at (2.35,24.8) {本稿依据所提供的回忆材料整理，各科收录22题。材料所载年份与题面尚未经官方原卷核实；不同材料中的题面差异见相应题目。};
+    \node[anchor=south west,text=examink!65,font=\sffamily\fontsize{9}{12}\selectfont]
+      at (2.35,27.9) {公众号：三千弱水杂谈};
+  \end{scope}
+\end{tikzpicture}
 \paper{数学一}
 \category{一、选择题：1～10题，每题5分，共50分。}
-\problem{1} 设$f(x)=\int_0^{|x|}e^{-t^2}\sin t\,\mathrm{d}t$，则（\quad）。
+\examquestion{1} 设$f(x)=\int_0^{|x|}e^{-t^2}\sin t\,\mathrm{d}t$，则（\quad）。
 \begin{choices}
   \item $f'(0)=-1$
   \item $f'(0)=0$
@@ -77,7 +106,7 @@
  \le\frac1{|h|}\int_0^{|h|}t\,\mathrm{d}t=\frac{|h|}{2}.
 \]
 右端在$h\to0$时趋于零，由夹逼定理知差商的左右极限均为零，因此$f'(0)=0$，选B。
-\problem{2} 设$f_x=x+ay$，$f_y=2x+y+b$，且$f(0,1)=f(0,-1)$，求$a,b$。
+\examquestion{2} 设$f_x=x+ay$，$f_y=2x+y+b$，且$f(0,1)=f(0,-1)$，求$a,b$。
 \begin{choices}
   \item $(2,0)$
   \item $(2,1)$
@@ -94,7 +123,7 @@
  0=f(0,1)-f(0,-1)=\int_{-1}^{1}(y+b)\,\mathrm{d}y=2b.
 \]
 故$a=2,b=0$，对应选项A。
-\problem{3} 设$L:(x-1)^2+(y-1)^2=1$，求$\displaystyle\int_L\frac{x^2}{x^2+y^2}\,\mathrm{d}s$。
+\examquestion{3} 设$L:(x-1)^2+(y-1)^2=1$，求$\displaystyle\int_L\frac{x^2}{x^2+y^2}\,\mathrm{d}s$。
 \begin{choices}
   \item $\pi/2$
   \item $\pi$
@@ -111,7 +140,7 @@
  2I=\int_L\mathrm{d}s=2\pi,\qquad I=\pi.
 \]
 故选B。
-\problem{4} 设$0<a_n<1$且$\sum_{n=1}^\infty a_n$收敛，判断下列结论。
+\examquestion{4} 设$0<a_n<1$且$\sum_{n=1}^\infty a_n$收敛，判断下列结论。
 \begin{choices}
   \item $\sum\ln[1+(-1)^na_n]$收敛
   \item 同一级数发散
@@ -126,7 +155,7 @@
 比较判别法说明A中的级数绝对收敛，故B错误。C中通项$(a_1+\cdots+a_n)/n\ge a_1/n$，与调和级数比较可知发散。
 
 对于D，取$a_n=2^{-n}$，它满足题设，而$(a_1\cdots a_n)^{1/n}=2^{-(n+1)/2}$，相应级数收敛，因此D并非必然成立。
-\problem{5} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
+\examquestion{5} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
 \begin{choices}
   \item $PA^*$
   \item $-PA^*$
@@ -140,7 +169,7 @@
  =-\det(A)A^{-1}P=-A^*P.
 \]
 右乘$P$交换$A^*$的前两列，再将各元素取相反数，得到选项D。
-\problem{6} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
+\examquestion{6} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
 \begin{choices}
   \item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_2+\alpha_4$
   \item $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_2+\alpha_4$
@@ -153,7 +182,7 @@
  (\alpha_1+\alpha_2)+(\alpha_2+\alpha_3)=\alpha_2+\alpha_4.
 \]
 因此A项中第三个向量是前两个向量之和，A项线性相关。为排除其余各项，以$\alpha_1,\alpha_2,\alpha_3$为基，将各组向量的坐标作为列向量组成矩阵；B、C、D三项的行列式分别为$4,-2,-2$，均不为零，故其余三组线性无关。
-\problem{7} 二次型$f$的矩阵为$uv^T+vu^T$，其中$u=(1,2,3,4)^T$，$v=(4,3,2,1)^T$。求其正、负惯性指数。
+\examquestion{7} 二次型$f$的矩阵为$uv^T+vu^T$，其中$u=(1,2,3,4)^T$，$v=(4,3,2,1)^T$。求其正、负惯性指数。
 \begin{choices}
   \item $(2,2)$
   \item $(1,1)$
@@ -167,7 +196,7 @@
  =\frac12(z+w)^2-\frac12(z-w)^2.
 \]
 题给$u,v$线性无关，因此$z,w$是线性无关的线性形式，可以补充两个线性形式成为$\mathbb R^4$的一组可逆坐标。上式在新坐标下有一个正平方项、一个负平方项，另外两项的系数为零。依惯性定律，正、负惯性指数分别为1和1，故选B。
-\problem{8} 甲、乙两个工厂生产同一种产品，合格率分别为$p_1,p_2$。从两厂中任意选一厂，再从该厂产品中任取两件，记合格品件数为$X$，求$D(X)$。
+\examquestion{8} 甲、乙两个工厂生产同一种产品，合格率分别为$p_1,p_2$。从两厂中任意选一厂，再从该厂产品中任取两件，记合格品件数为$X$，求$D(X)$。
 \begin{choices}
   \item $p_1+p_2$
   \item $p_1+p_2-p_1^2-p_2^2$
@@ -186,7 +215,7 @@
  &=p_1+p_2-2p_1p_2.
 \end{align*}
 由此选择D。上述结果使用了等概率选厂和条件独立的通常建模假设。
-\problem{9} 设$X\sim N(0,1)$，求$e^X$与$e^{-X}$的相关系数。
+\examquestion{9} 设$X\sim N(0,1)$，求$e^X$与$e^{-X}$的相关系数。
 \begin{choices}
   \item $-1$
   \item $-1/(e-1)$
@@ -204,7 +233,7 @@
  \rho_{UV}=\frac{1-e}{\sqrt{(e^2-e)(e^2-e)}}=-\frac1e.
 \]
 故选择C。
-\problem{10} 设$(X,Y)$服从区域$\{(x,y):0<y<2,\ 0<x<2-y/2\}$上的均匀分布，则下列哪项正确？
+\examquestion{10} 设$(X,Y)$服从区域$\{(x,y):0<y<2,\ 0<x<2-y/2\}$上的均匀分布，则下列哪项正确？
 \begin{choices}
   \item $X\sim U(0,2)$
   \item $Y\sim U(0,2)$
@@ -224,7 +253,7 @@
 \]
 这说明C正确。$f_Y$随$y$变化，故B不成立；$X$的竖直截线长度为$\min(2,4-2x)$，随$x$变化，故A不成立，D忽略了上界$y<2$，也不成立。
 \category{二、填空题：11～16题，每题5分，共30分。}
-\problem{11} 计算反常积分$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+\sqrt{x})^3}$。
+\examquestion{11} 计算反常积分$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{(1+\sqrt{x})^3}$。
 \q{11}{1}
 令$u=1+\sqrt{x}$，则$x=(u-1)^2$，$\mathrm{d}x=2(u-1)\,\mathrm{d}u$；当$x$从0趋于$+\infty$时，$u$从1趋于$+\infty$。故
 \begin{align*}
@@ -233,7 +262,7 @@
  &=2\left[-\frac1u+\frac1{2u^2}\right]_{1}^{+\infty}=1.
 \end{align*}
 计算中已取上端的反常积分极限。
-\problem{12} 设$f(x,y,z)=y+xz$，$\boldsymbol n$是曲面$x^2+2y^2+z^2=2$在$(1,0,1)$处的外法向，求该点沿外单位法向的方向导数。
+\examquestion{12} 设$f(x,y,z)=y+xz$，$\boldsymbol n$是曲面$x^2+2y^2+z^2=2$在$(1,0,1)$处的外法向，求该点沿外单位法向的方向导数。
 \q{12}{$\sqrt2$}
 令$G(x,y,z)=x^2+2y^2+z^2$。曲面的法向量由梯度给出，在$(1,0,1)$处
 \[
@@ -245,7 +274,7 @@
  \nabla f\cdot\boldsymbol n_0
  =\frac{(1,1,1)\cdot(1,0,1)}{\sqrt2}=\sqrt2.
 \]
-\problem{13} 求幂级数$\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{4^n}(x-1)^{2n-1}$的收敛域。
+\examquestion{13} 求幂级数$\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{4^n}(x-1)^{2n-1}$的收敛域。
 \q{13}{$(-1,3)$}
 记$u_n=\dfrac{n^2}{4^n}(x-1)^{2n-1}$。当$x\ne1$时，相邻项绝对值之比满足
 \[
@@ -254,19 +283,19 @@
  \longrightarrow\frac{(x-1)^2}{4}.
 \]
 故$|x-1|<2$时绝对收敛，$|x-1|>2$时发散；$x=1$时各项为零。两端$x=-1,3$的通项绝对值均为$n^2/2$，不趋于零，故端点均不收敛。因此收敛域为$(-1,3)$。
-\problem{14} 求微分方程$x^2y''+5xy'+4y=0$（$x>0$）满足$y(1)=-1,\ y'(1)=2$的解。
+\examquestion{14} 求微分方程$x^2y''+5xy'+4y=0$（$x>0$）满足$y(1)=-1,\ y'(1)=2$的解。
 \q{14}{$-x^{-2}$}
 这是$x>0$上的欧拉方程。令$y=x^r$代入，可得特征方程
 \[
  r(r-1)+5r+4=(r+2)^2=0.
 \]
 $-2$为二重根，因此通解为$y=x^{-2}(C_1+C_2\ln x)$。由$y(1)=-1$得$C_1=-1$；求导后代$x=1$，得$-2C_1+C_2=2$，因此$C_2=0$，所求解为$y=-x^{-2}$。代回方程及初值也可直接验证。
-\problem{15} 若矩阵$\begin{pmatrix}0&1\\-1&2\end{pmatrix}$与$\begin{pmatrix}a&1\\3&2\end{pmatrix}$有公共特征向量，求$a$。
+\examquestion{15} 若矩阵$\begin{pmatrix}0&1\\-1&2\end{pmatrix}$与$\begin{pmatrix}a&1\\3&2\end{pmatrix}$有公共特征向量，求$a$。
 \q{15}{4}
 第一矩阵的特征多项式为$\lambda^2-2\lambda+1=(\lambda-1)^2$。解$(A-I)v=0$，可知其非零特征向量都形如$c(1,1)^T$。
 
 第二矩阵作用在$(1,1)^T$上得到$(a+1,5)^T$。它仍是该方向的特征向量，当且仅当$a+1=5$，所以$a=4$。此时两矩阵确实都以$(1,1)^T$为特征向量。
-\problem{16} 连续型随机变量$X$的概率密度为偶函数，$a\in(0,1)$。若$P(|X|\le a)+P(X^2\le a)=1/3$，求$P(|X|\le a,\ X^2\le a)$。
+\examquestion{16} 连续型随机变量$X$的概率密度为偶函数，$a\in(0,1)$。若$P(|X|\le a)+P(X^2\le a)=1/3$，求$P(|X|\le a,\ X^2\le a)$。
 \q{16}{不能唯一确定；范围为$[0,1/6]$}
 记$A=\{|X|\le a\}$，$B=\{X^2\le a\}=\{|X|\le\sqrt a\}$。因$0<a<1$，有$a<\sqrt a$，所以$A\subset B$，所求概率为$p=P(A)$。
 
@@ -276,7 +305,7 @@ $-2$为二重根，因此通解为$y=x^{-2}(C_1+C_2\ln x)$。由$y(1)=-1$得$C_1
 \]
 上述范围中的每个值都可实现：在对称集合$A$、$B\setminus A$和$\{\sqrt a<|X|<2\}$上分别均匀分配总概率$p,1/3-2p,2/3+p$，并在其他地方令密度为零。这给出一个偶密度，并满足原条件。因此概率不能唯一确定，可能范围为$[0,1/6]$。
 \category{三、解答题：17～22题，共70分。}
-\problem{17} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
+\examquestion{17} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
 \q{17}{$a=-b,\ b\ge0$}
 记$G=x^4+y^2+ax+(a+b)y-b$，则$f=e^{-x}G$。在原点，
 \[
@@ -289,7 +318,7 @@ $-2$为二重根，因此通解为$y=x^{-2}(C_1+C_2\ln x)$。由$y(1)=-1$得$C_1
 若$b\ge0$，由$e^x\ge1+x$，方括号非负，且$(x,y)\ne(0,0)$时$x^4+y^2>0$，故原点是严格极小值点，包括$b=0$的边界情形。
 
 若$b<0$，沿$x=0$有差值$y^2>0$；沿$y=0$利用$e^x-1-x=x^2/2+o(x^2)$，有差值$\sim bx^2/2<0$。原点任意邻域内差值异号，不是极值点。因此所求范围为$a=-b,b\ge0$。
-\problem{18} 设$\Sigma$为球面$x^2+y^2+(z-1)^2=1$中$y\ge0,z\ge1$部分的下侧，计算$\displaystyle\iint_\Sigma(x^2+3x)\,\mathrm{d}y\,\mathrm{d}z+yz\,\mathrm{d}x\,\mathrm{d}y$。
+\examquestion{18} 设$\Sigma$为球面$x^2+y^2+(z-1)^2=1$中$y\ge0,z\ge1$部分的下侧，计算$\displaystyle\iint_\Sigma(x^2+3x)\,\mathrm{d}y\,\mathrm{d}z+yz\,\mathrm{d}x\,\mathrm{d}y$。
 \q{18}{$-9\pi/8-2/3$}
 令$F=(x^2+3x,0,yz)$，则所求曲面积分是$F$在$\Sigma$下侧的通量，且
 \[
@@ -306,7 +335,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  -\iint_{x^2+y^2\le1,\ y\ge0}y\,\mathrm{d}x\,\mathrm{d}y=-\frac23.
 \]
 由高斯公式，$\Sigma$的外侧通量为$9\pi/8+2/3$。球面位于$z\ge1$，其外侧为上侧，题目取下侧，须改变符号，最终得到$-9\pi/8-2/3$。
-\problem{19} 设$f''(x)-f(x)=1$，$f(0)=0,f'(0)=1$。区域$D$由$y=f(x^2)$（$x\ge0$）、直线$y=e-1$及$y$轴围成；$\Omega$为$D$绕$y$轴所得旋转体。求$f(x)$及$\Omega$的形心。
+\examquestion{19} 设$f''(x)-f(x)=1$，$f(0)=0,f'(0)=1$。区域$D$由$y=f(x^2)$（$x\ge0$）、直线$y=e-1$及$y$轴围成；$\Omega$为$D$绕$y$轴所得旋转体。求$f(x)$及$\Omega$的形心。
 \q{19}{$f(x)=e^x-1$；形心$(0,(e^2-3)/4,0)$}
 齐次方程的特征根为$\pm1$，原方程有常数特解$-1$，故
 \[
@@ -325,7 +354,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  =\frac{\pi(e^2-3)}4.
 \]
 由旋转对称性，$\bar x=\bar z=0$，且$\bar y=M/V=(e^2-3)/4$。
-\problem{20} 设$f$具有三阶导数，且$f(0)=f(1)$、$f'(0)f'(1)>0$。证明：（1）存在$\xi\in(0,1)$使$f''(\xi)=0$；（2）存在$\eta\in(0,1)$使$\eta f^{(3)}(\eta)+2f''(\eta)=0$。
+\examquestion{20} 设$f$具有三阶导数，且$f(0)=f(1)$、$f'(0)f'(1)>0$。证明：（1）存在$\xi\in(0,1)$使$f''(\xi)=0$；（2）存在$\eta\in(0,1)$使$\eta f^{(3)}(\eta)+2f''(\eta)=0$。
 \q{20}{两个存在性结论均成立}
 因为$f(0)=f(1)$，由罗尔定理存在$c\in(0,1)$使$f'(c)=0$。题设$f'(0)f'(1)>0$，故两端导数同号。若同为正，连续函数$f'$在$[0,1]$上的最小值不大于$f'(c)=0$，因此最小值不可能在端点取得；若同为负，其最大值不小于0，也不可能在端点取得。两种情形下，$f'$均在某个内点$\xi$取得极值，由费马定理$f''(\xi)=0$。
 
@@ -335,7 +364,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  =\eta[2f''(\eta)+\eta f^{(3)}(\eta)].
 \]
 因为$\eta>0$，除以$\eta$即证第二个结论。
-\problem{21} 设$\alpha=(1,0,0,0)^T$，四阶矩阵$A$满足$A\alpha=e_2,\ A^2\alpha=e_3,\ A^3\alpha=e_4,\ A^4\alpha=\alpha$。（1）求$A$，证明对任意正整数$k$，$A^k$的列向量构成$\mathbb R^4$的一组基；（2）若向量$\eta$在上述各组基下的坐标相同，求$\eta$。
+\examquestion{21} 设$\alpha=(1,0,0,0)^T$，四阶矩阵$A$满足$A\alpha=e_2,\ A^2\alpha=e_3,\ A^3\alpha=e_4,\ A^4\alpha=\alpha$。（1）求$A$，证明对任意正整数$k$，$A^k$的列向量构成$\mathbb R^4$的一组基；（2）若向量$\eta$在上述各组基下的坐标相同，求$\eta$。
 \q{21}{$A=\begin{pmatrix}0&0&0&1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}$；$\eta=c(1,1,1,1)^T$}
 记标准基为$e_1,e_2,e_3,e_4$，题设$\alpha=e_1$。由迭代关系依次得
 \[
@@ -348,7 +377,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  A\eta=(t_4,t_1,t_2,t_3)^T=\eta,
 \]
 因而四个分量相等。反过来，任意$\eta=c(1,1,1,1)^T$均满足$A^k\eta=\eta$，故在所有题设基下坐标相同。
-\problem{22} 每次触动某光源，发射的光子数$X$的分布为$P(X=k)=(1-e^{-\theta})e^{-k\theta}$，$k=0,1,\ldots$，其中$\theta>0$未知。独立触动$n$次，观察值为$x_1,\ldots,x_n$且不全为零。求$\theta$的最大似然估计值及矩估计值。
+\examquestion{22} 每次触动某光源，发射的光子数$X$的分布为$P(X=k)=(1-e^{-\theta})e^{-k\theta}$，$k=0,1,\ldots$，其中$\theta>0$未知。独立触动$n$次，观察值为$x_1,\ldots,x_n$且不全为零。求$\theta$的最大似然估计值及矩估计值。
 \q{22}{$\hat\theta=\tilde\theta=\ln(1+1/\bar x)$}
 记$\bar x=n^{-1}\sum_{i=1}^n x_i$。样本不全为零，所以$\bar x>0$。依独立性，似然函数与对数似然为
 \[
@@ -370,7 +399,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
 令$E(X)=\bar x$，解得矩估计$\tilde\theta=\ln(1+1/\bar x)$，与最大似然估计相同。
 \paper{数学二}
 \category{一、选择题：1～10题，每题5分，共50分。}
-\problem{1} 设$f$在$[0,1]$上有定义，则$f$在$x=0$处右连续是$\lim_{n\to\infty}f(1/n)=f(0)$的什么条件？
+\examquestion{1} 设$f$在$[0,1]$上有定义，则$f$在$x=0$处右连续是$\lim_{n\to\infty}f(1/n)=f(0)$的什么条件？
 \begin{choices}
   \item 充分非必要
   \item 必要非充分
@@ -381,7 +410,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
 记$P$为“$f$在0处右连续”，$Q$为“$f(1/n)\to f(0)$”。若$P$成立，则$1/n\to0^+$，由函数右极限的序列刻画得到$Q$，因此$P$是$Q$的充分条件。
 
 反过来，令$f(0)=0$，对每个正整数$n$令$f(1/n)=0$，并在$[0,1]$的其余点取值1。此时$Q$成立；但$x_n=1/(n+1/2)\to0^+$且$f(x_n)=1$，所以$f$不在0处右连续。故$P$并非$Q$的必要条件，选A。
-\problem{2} 设$a,b$为常数，若$\displaystyle\lim_{x\to+\infty}[\sqrt{x(ax-b)}-4x]=-1$，求$a,b$。
+\examquestion{2} 设$a,b$为常数，若$\displaystyle\lim_{x\to+\infty}[\sqrt{x(ax-b)}-4x]=-1$，求$a,b$。
 \begin{choices}
   \item $(8,8)$
   \item $(16,16)$
@@ -401,7 +430,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
  =\frac{-b}{\sqrt{16-b/x}+4}\longrightarrow-\frac b8.
 \]
 题设要求极限为$-1$，故$b=8$。反代可验证该组常数满足条件，选D。
-\problem{3} 在下列函数中，哪一个$f'(0)$存在而$f''(0)$不存在？各选项均取$f(0)=0$，且$x\ne0$时分别为：
+\examquestion{3} 在下列函数中，哪一个$f'(0)$存在而$f''(0)$不存在？各选项均取$f(0)=0$，且$x\ne0$时分别为：
 \begin{choices}
   \item $x^3\sin(1/\sqrt{|x|})$
   \item $e^{-1/x}$
@@ -423,7 +452,7 @@ $y=0$补面的外通量为0；$z=1$补面的外法向指向下方，故外通量
 再看其余选项。A满足$f'(0)=0$，且对$x\ne0$可估计$|f'(x)/x|\le3|x|+\frac12\sqrt{|x|}\to0$，故$f''(0)=0$。B在$x\to0^-$时无界，因而在0处不连续、不可能可导。
 
 D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'(0)=f''(0)=0$。所以只有C符合题意。
-\problem{4} 设$f(x)=\begin{cases}e^{x^2},&x<1,\\2-e^{(x-1)^2},&x\ge1,\end{cases}$求$\int_0^2f(x)\,\mathrm{d}x$。
+\examquestion{4} 设$f(x)=\begin{cases}e^{x^2},&x<1,\\2-e^{(x-1)^2},&x\ge1,\end{cases}$求$\int_0^2f(x)\,\mathrm{d}x$。
 \begin{choices}
   \item $0$
   \item $\sqrt2$
@@ -440,7 +469,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  +\int_0^1(2-e^{t^2})\,\mathrm{d}t=2.
 \end{align*}
 两项中的非初等积分恰好抵消，故选C。
-\problem{5} 设$f_x=x+ay$，$f_y=2x+y+b$，且$f(0,1)=f(0,-1)$，求$a,b$。
+\examquestion{5} 设$f_x=x+ay$，$f_y=2x+y+b$，且$f(0,1)=f(0,-1)$，求$a,b$。
 \begin{choices}
   \item $(2,0)$
   \item $(2,1)$
@@ -457,7 +486,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  0=f(0,1)-f(0,-1)=\int_{-1}^{1}(y+b)\,\mathrm{d}y=2b.
 \]
 故$a=2,b=0$，对应选项A。
-\problem{6} 设平面有界区域$D$由$y^2=x$与直线$x=1$围成，求$D$的形心。
+\examquestion{6} 设平面有界区域$D$由$y^2=x$与直线$x=1$围成，求$D$的形心。
 \begin{choices}
   \item $(2/5,0)$
   \item $(3/5,0)$
@@ -471,7 +500,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  M_y=\int_0^1 2x\sqrt{x}\,\mathrm{d}x=\frac45.
 \]
 故$\bar x=M_y/S=3/5$，形心为$(3/5,0)$，选B。
-\problem{7} 设$I_1=\int_0^{\pi/4}\cos(\tan x)\,\mathrm{d}x$，$I_2=\int_0^{\pi/4}\tan(\cos x)\,\mathrm{d}x$，比较大小。
+\examquestion{7} 设$I_1=\int_0^{\pi/4}\cos(\tan x)\,\mathrm{d}x$，$I_2=\int_0^{\pi/4}\tan(\cos x)\,\mathrm{d}x$，比较大小。
 \begin{choices}
   \item $I_1<I_2<\sqrt2/2$
   \item $I_1<\sqrt2/2<I_2$
@@ -484,7 +513,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  \cos(\tan x)<\cos x,\qquad I_1<\frac{\sqrt2}{2}.
 \]
 又在同一区间内$0<\cos x<\pi/2$，而$\tan u>u$对$0<u<\pi/2$成立，因此$\tan(\cos x)>\cos x$，积分得$I_2>\sqrt2/2$。不等式在整个内部区间严格成立，故选B。
-\problem{8} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
+\examquestion{8} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
 \begin{choices}
   \item $PA^*$
   \item $-PA^*$
@@ -498,7 +527,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =-\det(A)A^{-1}P=-A^*P.
 \]
 右乘$P$交换$A^*$的前两列，再将各元素取相反数，得到选项D。
-\problem{9} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
+\examquestion{9} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
 \begin{choices}
   \item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_2+\alpha_4$
   \item $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_2+\alpha_4$
@@ -511,7 +540,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  (\alpha_1+\alpha_2)+(\alpha_2+\alpha_3)=\alpha_2+\alpha_4.
 \]
 因此A项中第三个向量是前两个向量之和，A项线性相关。为排除其余各项，以$\alpha_1,\alpha_2,\alpha_3$为基，将各组向量的坐标作为列向量组成矩阵；B、C、D三项的行列式分别为$4,-2,-2$，均不为零，故其余三组线性无关。
-\problem{10} 已知$4\times5$矩阵$A$的秩为3，$b$为四维非零列向量，$\alpha_1,\alpha_2,\alpha_3,\alpha_4$均为$Ax=b$的解向量，且其所有解都能由它们线性表示。求该向量组的秩。
+\examquestion{10} 已知$4\times5$矩阵$A$的秩为3，$b$为四维非零列向量，$\alpha_1,\alpha_2,\alpha_3,\alpha_4$均为$Ax=b$的解向量，且其所有解都能由它们线性表示。求该向量组的秩。
 \begin{choices}
   \item 1
   \item 2
@@ -525,7 +554,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 \]
 确实，每个解属于右端；反过来，两个解的差给出任意$v\in\ker A$。因为$Ax_0=b\ne0$，故$x_0\notin\ker A$，上述空间维数为$1+2=3$。四个给定向量本身都是解，又能线性表示所有解，故它们张成的空间正是上述空间，秩为3。
 \category{二、填空题：11～16题，每题5分，共30分。}
-\problem{11} 计算$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{e^x(e^x+1)}$。
+\examquestion{11} 计算$\displaystyle\int_0^{+\infty}\frac{\mathrm{d}x}{e^x(e^x+1)}$。
 \q{11}{$1-\ln2$}
 令$u=e^{-x}$，则$e^x=1/u$、$\mathrm{d}x=-\mathrm{d}u/u$；积分下限$x=0$对应$u=1$，上限$x\to+\infty$对应$u\to0^+$。因此
 \begin{align*}
@@ -535,7 +564,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =1-\ln2.
 \end{align*}
 换元后的被积函数在$[0,1]$连续，故反常积分收敛。
-\problem{12} 参数方程$x=2t+\sin t,\ y=t-\cos t$确定$y=y(x)$，求$\left.\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\right|_{t=\pi/2}$。
+\examquestion{12} 参数方程$x=2t+\sin t,\ y=t-\cos t$确定$y=y(x)$，求$\left.\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\right|_{t=\pi/2}$。
 \q{12}{$1/4$}
 因为$x'(t)=2+\cos t\ge1$，所以参数方程在所讨论点确定$y$关于$x$的可导函数。先求一阶导数，
 \[
@@ -548,7 +577,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =\frac{1+2\cos t+\sin t}{(2+\cos t)^3}.
 \]
 代$t=\pi/2$得$2/8=1/4$。
-\problem{13} 已知$f(x)=(x-x^3)e^{-x^2}$，求$\displaystyle\int_0^x f(t)\,\mathrm{d}t$。
+\examquestion{13} 已知$f(x)=(x-x^3)e^{-x^2}$，求$\displaystyle\int_0^x f(t)\,\mathrm{d}t$。
 \q{13}{$\frac{x^2}{2}e^{-x^2}$}
 观察到$e^{-t^2}$求导会产生$-2t e^{-t^2}$，因此考虑原函数$t^2e^{-t^2}/2$。由乘积求导法则，
 \[
@@ -562,7 +591,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =\frac{x^2}{2}e^{-x^2}.
 \]
 公式对正、负$x$均成立。
-\problem{14} 设$f(x)=x^2\ln(1+x^2)$，求$n>1$时的$f^{(2n)}(0)$。
+\examquestion{14} 设$f(x)=x^2\ln(1+x^2)$，求$n>1$时的$f^{(2n)}(0)$。
 \q{14}{$\frac{(-1)^n(2n)!}{n-1}$}
 在$|x|<1$时，利用对数函数的幂级数展开，
 \[
@@ -574,14 +603,14 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 \[
  f^{(2n)}(0)=(2n)!\frac{(-1)^n}{n-1}.
 \]
-\problem{15} 求微分方程$(x^2-y)\,\mathrm{d}x+x\,\mathrm{d}y=0$满足$y(1)=0$的解。
+\examquestion{15} 求微分方程$(x^2-y)\,\mathrm{d}x+x\,\mathrm{d}y=0$满足$y(1)=0$的解。
 \q{15}{$y=x-x^2$}
 在包含初始点$x=1$的区间$x>0$上，原方程写为$xy'-y=-x^2$。两边除以$x^2$，利用商的求导法则，得到
 \[
  \left(\frac yx\right)'=\frac{xy'-y}{x^2}=-1.
 \]
 积分得$y/x=-x+C$。由$y(1)=0$得$C=1$，故$y=x-x^2$。代回可验$xy'-y=-x^2$，并满足初始条件。
-\problem{16} 设实常数$a,b,c$不全相等，求方程$\begin{vmatrix}x-a&x-b&x-c\\x-c&x-a&x-b\\x-b&x-c&x-a\end{vmatrix}=0$的根的个数（重根按重数计）。
+\examquestion{16} 设实常数$a,b,c$不全相等，求方程$\begin{vmatrix}x-a&x-b&x-c\\x-c&x-a&x-b\\x-b&x-c&x-a\end{vmatrix}=0$的根的个数（重根按重数计）。
 \q{16}{1}
 设原行列式为$D(x)$，将第二、三列加到第一列。第一列各元素均为$3x-a-b-c$，提出该因子后，再将第二、三行分别减去第一行，并按第一列展开：
 \[
@@ -595,7 +624,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 \]
 由于$a,b,c$为实数且不全相等，方括号严格大于零。因此方程恰有一个根$x=(a+b+c)/3$，它是单根，按重数计的根数为1。
 \category{三、解答题：17～22题，共70分。}
-\problem{17} 函数$y=y(x)$由$2x^2+xy^2+y^3+2y=0$确定，求$\displaystyle\lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}$。
+\examquestion{17} 函数$y=y(x)$由$2x^2+xy^2+y^3+2y=0$确定，求$\displaystyle\lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}$。
 \q{17}{$3/8$}
 将$x=1$代入隐式方程，得
 \[
@@ -610,7 +639,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  \lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}
  =\frac{y(1)}{y(1)+y'(1)}=\frac38.
 \]
-\problem{18} 计算$\displaystyle\iint_D\frac{x^3y^3}{(x^2+y^2)^3}\,\mathrm{d}x\,\mathrm{d}y$，其中$D=\{(x,y):x^2+y^2\le2x,\ x^2+y^2\le2y\}$。
+\examquestion{18} 计算$\displaystyle\iint_D\frac{x^3y^3}{(x^2+y^2)^3}\,\mathrm{d}x\,\mathrm{d}y$，其中$D=\{(x,y):x^2+y^2\le2x,\ x^2+y^2\le2y\}$。
 \q{18}{$5/96$}
 令$x=r\cos\theta,y=r\sin\theta$。两圆盘都位于相应的非负半平面，故公共区域在第一象限；由两个不等式分别得到$r\le2\cos\theta$、$r\le2\sin\theta$。于是
 \[
@@ -627,7 +656,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 \[
  I=2\int_0^{1/2}u^2(1-u)\,\mathrm{d}u=\frac5{96}.
 \]
-\problem{19} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
+\examquestion{19} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
 \q{19}{$a=-b,\ b\ge0$}
 记$G=x^4+y^2+ax+(a+b)y-b$，则$f=e^{-x}G$。在原点，
 \[
@@ -640,7 +669,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 若$b\ge0$，由$e^x\ge1+x$，方括号非负，且$(x,y)\ne(0,0)$时$x^4+y^2>0$，故原点是严格极小值点，包括$b=0$的边界情形。
 
 若$b<0$，沿$x=0$有差值$y^2>0$；沿$y=0$利用$e^x-1-x=x^2/2+o(x^2)$，有差值$\sim bx^2/2<0$。原点任意邻域内差值异号，不是极值点。因此所求范围为$a=-b,b\ge0$。
-\problem{20} 设$f$在$[0,+\infty)$可导，$f(0)=1$，且$(2x+1)f'(x)-(4x+2)f(x)+4\int_0^xf(t)\,\mathrm{d}t=0$。（1）求$f'(x)$；（2）证明$x>0$时$2x+1\le f(x)\le e^{2x}$。
+\examquestion{20} 设$f$在$[0,+\infty)$可导，$f(0)=1$，且$(2x+1)f'(x)-(4x+2)f(x)+4\int_0^xf(t)\,\mathrm{d}t=0$。（1）求$f'(x)$；（2）证明$x>0$时$2x+1\le f(x)\le e^{2x}$。
 \q{20}{$f'(x)=\frac{2e^{2x}}{2x+1}$，且$2x+1\le f(x)\le e^{2x}$}
 \textbf{题面说明：}另一份试卷图片在$-(4x+2)f(x)$后多出$+f(x)$。对于该版本，代$x=0$得$f'(0)=1$，从而$f(x)=1+x+o(x)$；题目要求的下界在充分小的$x>0$时不成立。该版本求导可得$f'(x)=e^{2x}/(2x+1)^{3/2}$。以下求解本稿所列的还原页版本。
 
@@ -659,7 +688,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  2\le f'(x)\le2e^{2x}.
 \]
 从0到$x$积分并利用$f(0)=1$，得到$2x+1\le f(x)\le e^{2x}$。
-\problem{21} 设$f(x)=\int_{\pi/2}^x t|\cos t|\,\mathrm{d}t$。（1）讨论$f$的单调性；（2）求曲线$y=f(x)$与$x$轴围成的有界区域面积。
+\examquestion{21} 设$f(x)=\int_{\pi/2}^x t|\cos t|\,\mathrm{d}t$。（1）讨论$f$的单调性；（2）求曲线$y=f(x)$与$x$轴围成的有界区域面积。
 \q{21}{左侧严格递减、右侧严格递增；有界区域面积$\pi^2/2-4$}
 由变上限积分求导，$f'(x)=x|\cos x|$。在$x<0$时该导数非正，且在每个非退化区间内不恒为零；在$x>0$时非负且同样不在任何非退化区间恒为零。因此$f$在$(-\infty,0]$上严格递减，在$[0,+\infty)$上严格递增。
 
@@ -672,7 +701,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =2\left[t^2\sin t+2t\cos t-2\sin t\right]_0^{\pi/2}\\
  &=\frac{\pi^2}{2}-4.
 \end{align*}
-\problem{22} 实二次型$f=2x_1^2+2x_3^2+2ax_1x_2-4x_1x_3-2ax_2x_3$的矩阵为$A$。若$A$的特征方程有重根，求$a$及正交变换$x=Qy$，使二次型化为标准形。
+\examquestion{22} 实二次型$f=2x_1^2+2x_3^2+2ax_1x_2-4x_1x_3-2ax_2x_3$的矩阵为$A$。若$A$的特征方程有重根，求$a$及正交变换$x=Qy$，使二次型化为标准形。
 \q{22}{$a=0$；正交标准形$4y_1^2$}
 二次型的矩阵为
 \[
@@ -692,7 +721,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 其中$q_1$对应特征值4，其余对应0。令$Q=(q_1,q_2,q_3)$，则$Q^TQ=I$、$Q^TAQ=\operatorname{diag}(4,0,0)$。作$x=Qy$，标准形为$4y_1^2$。
 \paper{数学三}
 \category{一、选择题：1～10题，每题5分，共50分。}
-\problem{1} 设$a>0,a\ne1$，函数$f(x)=\begin{cases}\sin x/(a^x-1),&x>0,\\b,&x=0,\\(\cos x-1)/\ln(1+x^2),&x<0\end{cases}$在$x=0$处连续，求$a,b$。
+\examquestion{1} 设$a>0,a\ne1$，函数$f(x)=\begin{cases}\sin x/(a^x-1),&x>0,\\b,&x=0,\\(\cos x-1)/\ln(1+x^2),&x<0\end{cases}$在$x=0$处连续，求$a,b$。
 \begin{choices}
   \item $a=e^{-2},b=-1/2$
   \item $a=e^2,b=-1/2$
@@ -706,7 +735,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
  =\lim_{x\to0^+}\frac{x}{x\ln a}=\frac1{\ln a}.
 \]
 在0处连续要求两个单侧极限均等于$f(0)=b$，因此$b=-1/2$且$1/\ln a=-1/2$，解得$a=e^{-2}$。该值满足$a>0,a\ne1$，故选A。
-\problem{2} 在下列函数中，哪一个$f'(0)$存在而$f''(0)$不存在？各选项均取$f(0)=0$，且$x\ne0$时分别为：
+\examquestion{2} 在下列函数中，哪一个$f'(0)$存在而$f''(0)$不存在？各选项均取$f(0)=0$，且$x\ne0$时分别为：
 \begin{choices}
   \item $x^3\sin(1/\sqrt{|x|})$
   \item $e^{-1/x}$
@@ -728,7 +757,7 @@ D中$e^{-1/x^2}$比任意正幂$|x|^m$更快趋于零；由导数定义可得$f'
 再看其余选项。A满足$f'(0)=0$，且对$x\ne0$可估计$|f'(x)/x|\le3|x|+\frac12\sqrt{|x|}\to0$，故$f''(0)=0$。B在$x\to0^-$时无界，因而在0处不连续、不可能可导。
 
 D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符合题意。只有C符合要求。
-\problem{3} 设$|a_n|<1$。判断：（1）若$\sum a_n$绝对收敛，则$\sum a_n/(1+a_n)$绝对收敛；（2）若后者绝对收敛，则前者绝对收敛；（3）若前者条件收敛，则后者条件收敛。求正确结论的个数。
+\examquestion{3} 设$|a_n|<1$。判断：（1）若$\sum a_n$绝对收敛，则$\sum a_n/(1+a_n)$绝对收敛；（2）若后者绝对收敛，则前者绝对收敛；（3）若前者条件收敛，则后者条件收敛。求正确结论的个数。
 \begin{choices}
   \item 0
   \item 1
@@ -746,7 +775,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  \frac{a_n^2}{1+a_n}\sim\frac1{n+1}.
 \]
 后一个正项级数发散，故变换后的级数发散，而非条件收敛。因此恰有两个结论正确，选C。
-\problem{4} 设$I_1=\int_0^\pi\frac{\cos x}{1+x^2}\,\mathrm{d}x$，$I_2=\int_0^\pi\frac{x\cos x}{1+x^2}\,\mathrm{d}x$，$I_3=\int_0^\pi\frac{x^2\cos x}{1+x^2}\,\mathrm{d}x$。比较大小。
+\examquestion{4} 设$I_1=\int_0^\pi\frac{\cos x}{1+x^2}\,\mathrm{d}x$，$I_2=\int_0^\pi\frac{x\cos x}{1+x^2}\,\mathrm{d}x$，$I_3=\int_0^\pi\frac{x^2\cos x}{1+x^2}\,\mathrm{d}x$。比较大小。
 \begin{choices}
   \item $I_1<I_2<I_3$
   \item $I_3<I_2<I_1$
@@ -768,7 +797,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =\frac{(y-x)[\pi\pm(xy-1)]}{(1+x^2)(1+y^2)}>0.
 \]
 两种符号下分子均为正，积分也严格为正。因此$-I_1<I_2<I_1$；结合$I_3=-I_1$，得到$I_3<I_2<I_1$，故选B。
-\problem{5} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
+\examquestion{5} 设三阶可逆矩阵$A$的伴随矩阵为$A^*=(b_{ij})_{3\times3}$，$P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$，求$(PA)^*$。选项：
 \begin{choices}
   \item $PA^*$
   \item $-PA^*$
@@ -782,7 +811,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =-\det(A)A^{-1}P=-A^*P.
 \]
 右乘$P$交换$A^*$的前两列，再将各元素取相反数，得到选项D。
-\problem{6} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
+\examquestion{6} 已知$\alpha_1,\alpha_2,\alpha_3$线性无关，$\alpha_4=\alpha_1+\alpha_2+\alpha_3$，下列向量组哪一组线性相关？
 \begin{choices}
   \item $\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_2+\alpha_4$
   \item $\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_2+\alpha_4$
@@ -795,7 +824,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  (\alpha_1+\alpha_2)+(\alpha_2+\alpha_3)=\alpha_2+\alpha_4.
 \]
 因此A项中第三个向量是前两个向量之和，A项线性相关。为排除其余各项，以$\alpha_1,\alpha_2,\alpha_3$为基，将各组向量的坐标作为列向量组成矩阵；B、C、D三项的行列式分别为$4,-2,-2$，均不为零，故其余三组线性无关。
-\problem{7} 线性方程组$ax_1+x_2+x_3=1,\ x_1+ax_2+x_3=1,\ x_1+x_2+x_3=a$与方程$x_1+x_2+ax_3=1$有唯一公共解，求$a$。
+\examquestion{7} 线性方程组$ax_1+x_2+x_3=1,\ x_1+ax_2+x_3=1,\ x_1+x_2+x_3=a$与方程$x_1+x_2+ax_3=1$有唯一公共解，求$a$。
 \begin{choices}
   \item $3$
   \item $1$
@@ -810,7 +839,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  (a-1)x_1=(a-1)x_2=(a-1)x_3=1-a.
 \]
 故$x_1=x_2=x_3=-1$。代回$x_1+x_2+x_3=a$得$a=-3$。反代其余方程可见四式均满足；上述推导也表明该值下公共解只能为$(-1,-1,-1)$，所以解唯一。选D。
-\problem{8} 甲、乙两个工厂生产同一种产品，合格率分别为$p_1,p_2$。从两厂中任意选一厂，再从该厂产品中任取两件，记合格品件数为$X$，求$D(X)$。
+\examquestion{8} 甲、乙两个工厂生产同一种产品，合格率分别为$p_1,p_2$。从两厂中任意选一厂，再从该厂产品中任取两件，记合格品件数为$X$，求$D(X)$。
 \begin{choices}
   \item $p_1+p_2$
   \item $p_1+p_2-p_1^2-p_2^2$
@@ -829,7 +858,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  &=p_1+p_2-2p_1p_2.
 \end{align*}
 由此选择D。上述结果使用了等概率选厂和条件独立的通常建模假设。
-\problem{9} 设$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;0)$，求$\operatorname{Cov}(XY,X)$。
+\examquestion{9} 设$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;0)$，求$\operatorname{Cov}(XY,X)$。
 \begin{choices}
   \item $\mu_1\sigma_1^2$
   \item $\mu_2\sigma_1^2$
@@ -845,7 +874,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =\mu_2\sigma_1^2.
 \end{align*}
 故选B。
-\problem{10} 设$(X,Y)$服从区域$\{(x,y):0<y<2,\ 0<x<2-y/2\}$上的均匀分布，则下列哪项正确？
+\examquestion{10} 设$(X,Y)$服从区域$\{(x,y):0<y<2,\ 0<x<2-y/2\}$上的均匀分布，则下列哪项正确？
 \begin{choices}
   \item $X\sim U(0,2)$
   \item $Y\sim U(0,2)$
@@ -865,14 +894,14 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
 \]
 这说明C正确。$f_Y$随$y$变化，故B不成立；$X$的竖直截线长度为$\min(2,4-2x)$，随$x$变化，故A不成立，D忽略了上界$y<2$，也不成立。
 \category{二、填空题：11～16题，每题5分，共30分。}
-\problem{11} 求极限$\displaystyle\lim_{x\to0}\frac{\ln(1+4\sin^2x)}{(\sqrt[3]{1-x}-1)\tan x}$。
+\examquestion{11} 求极限$\displaystyle\lim_{x\to0}\frac{\ln(1+4\sin^2x)}{(\sqrt[3]{1-x}-1)\tan x}$。
 \q{11}{$-12$}
 当$x\to0$时，$\sin x\sim x$，并由$\ln(1+u)\sim u$得到分子$\ln(1+4\sin^2x)\sim4x^2$。二项式展开给出
 \[
  \sqrt[3]{1-x}-1=-\frac{x}{3}+o(x),\qquad \tan x\sim x.
 \]
 因此分母等价于$-x^2/3$，原极限为$4/(-1/3)=-12$。这里两个等价代换均用于乘积或整体，符合等价无穷小替换条件。
-\problem{12} 设$f(u,v)$具有连续偏导数且$f_v\ne0$，$z=z(x,y)$由$f(xy,z+ax)=0$确定，且$xz_x-yz_y=2x$。求常数$a$。
+\examquestion{12} 设$f(u,v)$具有连续偏导数且$f_v\ne0$，$z=z(x,y)$由$f(xy,z+ax)=0$确定，且$xz_x-yz_y=2x$。求常数$a$。
 \q{12}{$a=-2$}
 对恒等式$f(xy,z+ax)=0$分别关于$x,y$求偏导。令$f_u,f_v$均取在$(xy,z+ax)$，链式法则给出
 \[
@@ -880,7 +909,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  xf_u+z_yf_v=0.
 \]
 第一式乘$x$，第二式乘$y$后相减，含$f_u$的项消去。由于$f_v\ne0$，得到$xz_x-yz_y=-ax$。与已知条件$xz_x-yz_y=2x$比较，对定义域中非零$x$有$-a=2$，所以$a=-2$。
-\problem{13} 求曲线$y=7x(1+1/x)^x$（$x>0$）的斜渐近线。
+\examquestion{13} 求曲线$y=7x(1+1/x)^x$（$x>0$）的斜渐近线。
 \q{13}{$y=7ex-7e/2$}
 考察$x\to+\infty$。利用$\ln(1+u)=u-u^2/2+O(u^3)$，有
 \[
@@ -893,7 +922,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =e\left(1-\frac1{2x}+O(x^{-2})\right).
 \]
 因此$y=7ex-7e/2+O(x^{-1})$，曲线与直线$y=7ex-7e/2$的纵向差趋于零，故它是所求斜渐近线。
-\problem{14} 产品单价为$p$，需求量$q(p)=990-4p$，产量为$Q$，成本$C(Q)=Q/2+1000$。按产销平衡，求利润最大时的单价。
+\examquestion{14} 产品单价为$p$，需求量$q(p)=990-4p$，产量为$Q$，成本$C(Q)=Q/2+1000$。按产销平衡，求利润最大时的单价。
 \q{14}{124}
 产销平衡给出$Q=q(p)=990-4p$。销售收入为$pQ$，减去成本得到利润
 \[
@@ -901,7 +930,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =-4p^2+992p-1495.
 \]
 求导得$L'(p)=992-8p$，唯一驻点为$p=124$。由于$L''(p)=-8<0$，这是严格最大点；此时$Q=990-4\cdot124=494>0$，符合非负产量条件。故利润最大时单价为124。
-\problem{15} 设实常数$a,b,c$不全相等，求方程$\begin{vmatrix}x-a&x-b&x-c\\x-c&x-a&x-b\\x-b&x-c&x-a\end{vmatrix}=0$的根的个数（重根按重数计）。
+\examquestion{15} 设实常数$a,b,c$不全相等，求方程$\begin{vmatrix}x-a&x-b&x-c\\x-c&x-a&x-b\\x-b&x-c&x-a\end{vmatrix}=0$的根的个数（重根按重数计）。
 \q{15}{1}
 设原行列式为$D(x)$，将第二、三列加到第一列。第一列各元素均为$3x-a-b-c$，提出该因子后，再将第二、三行分别减去第一行，并按第一列展开：
 \[
@@ -914,7 +943,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  \bigl[(a-b)^2+(b-c)^2+(c-a)^2\bigr].
 \]
 由于$a,b,c$为实数且不全相等，方括号严格大于零。因此方程恰有一个根$x=(a+b+c)/3$，它是单根，按重数计的根数为1。
-\problem{16} 已知事件$A,B$满足$P(A)=1/4$，$P(\bar A\mid A\cup B)=1/4$，$P(B\mid A\cup B)=1/2$，求$P(AB)$。
+\examquestion{16} 已知事件$A,B$满足$P(A)=1/4$，$P(\bar A\mid A\cup B)=1/4$，$P(B\mid A\cup B)=1/2$，求$P(AB)$。
 \q{16}{$1/12$}
 记$U=A\cup B$。题设$P(\bar A\mid U)=1/4$，故$P(A\mid U)=3/4$；因为$A\subset U$，所以
 \[
@@ -926,7 +955,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  =\frac14+\frac16-\frac13=\frac1{12}.
 \]
 \category{三、解答题：17～22题，共70分。}
-\problem{17} 函数$y=y(x)$由$2x^2+xy^2+y^3+2y=0$确定，求$\displaystyle\lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}$。
+\examquestion{17} 函数$y=y(x)$由$2x^2+xy^2+y^3+2y=0$确定，求$\displaystyle\lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}$。
 \q{17}{$3/8$}
 将$x=1$代入隐式方程，得
 \[
@@ -941,7 +970,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  \lim_{x\to1}\frac{y(x)\ln x}{xy(x)+1}
  =\frac{y(1)}{y(1)+y'(1)}=\frac38.
 \]
-\problem{18} 平面有界区域$D$由直线$y=-x$、曲线$y=\sqrt{1-x^2}$和$y=\sqrt{x-x^2}$围成，计算$\displaystyle\iint_D\frac{x+y}{\sqrt{x^2+y^2}}\,\mathrm{d}x\,\mathrm{d}y$。
+\examquestion{18} 平面有界区域$D$由直线$y=-x$、曲线$y=\sqrt{1-x^2}$和$y=\sqrt{x-x^2}$围成，计算$\displaystyle\iint_D\frac{x+y}{\sqrt{x^2+y^2}}\,\mathrm{d}x\,\mathrm{d}y$。
 \q{18}{$\sqrt2/2$}
 令$x=r\cos\theta,y=r\sin\theta$。上半单位圆对应$r=1$，曲线$y=\sqrt{x-x^2}$对应上半圆$r=\cos\theta$，而直线$y=-x$在上半平面的射线对应$\theta=3\pi/4$。因此所求区域可表示为扇形
 \[
@@ -953,7 +982,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  &-\frac12\int_0^{\pi/2}(\cos\theta+\sin\theta)\cos^2\theta\,\mathrm{d}\theta.
 \end{align*}
 第一项为$(1+\sqrt2)/2$；第二项中$\int_0^{\pi/2}\cos^3\theta\,\mathrm{d}\theta=2/3$、$\int_0^{\pi/2}\sin\theta\cos^2\theta\,\mathrm{d}\theta=1/3$，故第二项为$1/2$。因此$I=\sqrt2/2$。
-\problem{19} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
+\examquestion{19} 设$a,b$为常数，$f(x,y)=e^{-x}[x^4+y^2+ax+(a+b)y-b]$。若$(0,0)$为$f$的极值点，求$a,b$的取值范围。
 \q{19}{$a=-b,\ b\ge0$}
 记$G=x^4+y^2+ax+(a+b)y-b$，则$f=e^{-x}G$。在原点，
 \[
@@ -966,7 +995,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
 若$b\ge0$，由$e^x\ge1+x$，方括号非负，且$(x,y)\ne(0,0)$时$x^4+y^2>0$，故原点是严格极小值点，包括$b=0$的边界情形。
 
 若$b<0$，沿$x=0$有差值$y^2>0$；沿$y=0$利用$e^x-1-x=x^2/2+o(x^2)$，有差值$\sim bx^2/2<0$。原点任意邻域内差值异号，不是极值点。因此所求范围为$a=-b,b\ge0$。
-\problem{20} 设$f$在$[\pi/2,\pi]$可导，$f(\pi/2)=\pi/2$，且$\pi/2<x<\pi$时$f(x)<x$。曲线$y=f(x)$、直线$y=x$及直线$x=t$（$\pi/2<t\le\pi$）围成的有界区域记作$D_t$，其面积等于$f'(t)$。（1）求$f(x)$；（2）求$D_t$绕$x$轴旋转所得旋转体体积。
+\examquestion{20} 设$f$在$[\pi/2,\pi]$可导，$f(\pi/2)=\pi/2$，且$\pi/2<x<\pi$时$f(x)<x$。曲线$y=f(x)$、直线$y=x$及直线$x=t$（$\pi/2<t\le\pi$）围成的有界区域记作$D_t$，其面积等于$f'(t)$。（1）求$f(x)$；（2）求$D_t$绕$x$轴旋转所得旋转体体积。
 \q{20}{$f(x)=x+\cos x$；$V(t)=\pi[5\pi/4-2t\sin t-2\cos t-t/2-\sin(2t)/4]$}
 由题设$f(x)<x$，区域$D_t$的面积等于两条曲线的纵向距离之积分，因此
 \[
@@ -982,7 +1011,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  &=\pi\left[-2(x\sin x+\cos x)-\frac{x}{2}-\frac{\sin2x}{4}\right]_{\pi/2}^{t}\\
  &=\pi\left(\frac{5\pi}{4}-2t\sin t-2\cos t-\frac t2-\frac{\sin2t}{4}\right).
 \end{align*}
-\problem{21} 实二次型$f=2x_1^2+2x_2^2+2ax_1x_2-4x_1x_3-2ax_2x_3$的矩阵为$A$。若$A$的特征方程有重根，求$a$及正交变换$x=Qy$，使二次型化为标准形。
+\examquestion{21} 实二次型$f=2x_1^2+2x_2^2+2ax_1x_2-4x_1x_3-2ax_2x_3$的矩阵为$A$。若$A$的特征方程有重根，求$a$及正交变换$x=Qy$，使二次型化为标准形。
 \q{21}{按该扫描题面不存在实数$a$；若$2x_2^2$应为$2x_3^2$，则$a=0$}
 \textbf{题面说明：}本题按所给数三还原页中的$2x_2^2$求解；若该平方项应为$2x_3^2$，结论另列如下。
 
@@ -1010,7 +1039,7 @@ D中$e^{1/x^2}$在$x\to0$时趋于$+\infty$，在原点不连续，故也不符�
  \end{pmatrix}.
 \]
 于是$Q^TA_1Q=\operatorname{diag}(4,0,0)$，标准形为$4y_1^2$。
-\problem{22} 每次触动某光源，发射的光子数$X$的分布为$P(X=k)=(1-e^{-\theta})e^{-k\theta}$，$k=0,1,\ldots$，其中$\theta>0$未知。独立触动$n$次，观察值为$x_1,\ldots,x_n$且不全为零。求$\theta$的最大似然估计值及矩估计值。
+\examquestion{22} 每次触动某光源，发射的光子数$X$的分布为$P(X=k)=(1-e^{-\theta})e^{-k\theta}$，$k=0,1,\ldots$，其中$\theta>0$未知。独立触动$n$次，观察值为$x_1,\ldots,x_n$且不全为零。求$\theta$的最大似然估计值及矩估计值。
 \q{22}{$\hat\theta=\tilde\theta=\ln(1+1/\bar x)$}
 记$\bar x=n^{-1}\sum_{i=1}^n x_i$。样本不全为零，所以$\bar x>0$。依独立性，似然函数与对数似然为
 \[

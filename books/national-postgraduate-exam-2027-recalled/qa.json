@@ -19,19 +19,28 @@
   },
   "gpt_assisted": true,
   "compiled": true,
-  "compile_engine": "Tectonic (XeTeX compatible engine)",
+  "compile_engine": "Tectonic (XeTeX compatible engine), BibTeX backend",
   "verified": false,
   "math_final_review": false,
   "official_source_verified": false,
   "xelatex_cli_verified": false,
   "pdf_committed": false,
   "chapters": [],
-  "status": "recalled_text_and_solutions_compiled_with_tectonic; official_source_and_final_math_review_not_verified",
+  "status": "ElegantBook 4.7 source compiled with Tectonic; official source and final mathematical review not verified",
   "checks": {
     "tex_native_gate": "passed for this project",
-    "pdf_chinese": "passed for Tectonic output; 31 pages",
+    "pdf_chinese": "passed for Tectonic output; all 30 pages contain extractable Chinese",
     "chapter_order_full_repository": "not completed; checker needs historical source commit from a separate repository",
-    "pdf_page_layout": "31-page contact sheets inspected in prior formatting step",
-    "math_final_review": "not completed"
-  }
+    "pdf_page_layout": "30-page contact sheets plus cover and first body page visually inspected",
+    "math_final_review": "not completed",
+    "repository_build": "build.sh compiled successfully in isolated repository-layout staging; 30-page text matches delivered PDF",
+    "compile_warnings": "third-party anyfontsize encoding warnings and biblatex BibTeX fallback warning"
+  },
+  "template": {
+    "name": "ElegantBook",
+    "version": "4.7",
+    "class_path": "vendor/elegantbook/4.7/elegantbook.cls",
+    "class_sha256": "d2cdb802b3de46b1d659d1a8eb36979aecd761402d3e95296936f433f97549eb"
+  },
+  "cover_revision": "2026-12-21: redesigned cover, tiled watermark retained"
 }
